@@ -1,0 +1,145 @@
+================================================================================
+TASKO - CHROME WEB STORE DESCRIPTION
+================================================================================
+
+DETAILED DESCRIPTION (0/16,000 characters):
+--------------------------------------------------------------------------------
+
+Tasko is your all-in-one productivity and learning companion that transforms how you browse the web. Designed for students, professionals, and anyone who wants to stay focused and learn more efficiently, Tasko combines powerful productivity tools with AI-powered learning features.
+
+🎯 KEY FEATURES
+
+📚 LEARNING TOOLS
+
+• AI Learning Agent
+  Ask questions about any webpage and get instant AI-powered answers. Perfect for research, studying, or understanding complex content. Uses Groq API with your own API key for complete privacy control.
+
+• Ad Blocker
+  Lightning-fast ad blocking that removes distractions and speeds up page loading. Works seamlessly on YouTube and across all websites without slowing down your browser.
+
+• Speed Improver
+  Automatically optimizes page loading by deferring images and blocking heavy scripts. Browse faster and save bandwidth without compromising your experience.
+
+💼 PRODUCTIVITY TOOLS
+
+• YouTube Focus Mode
+  Eliminate distractions while watching educational content. Automatically hides YouTube Shorts, recommendations, comments, and sidebar clutter. Stay focused on what matters.
+
+• Focus Detection (AI-Powered)
+  Uses your webcam and AI to detect when you're using your phone during work sessions. Get instant alerts to help you maintain focus and productivity. Completely optional and privacy-focused.
+
+• Nuclear Mode
+  The ultimate focus tool for deep work sessions. Block all non-whitelisted websites for a set time period. Perfect for Pomodoro technique or when you need absolute focus.
+
+• Video Speed Controller
+  Take control of any video playback with speeds from 0.25× to 16×. Works on YouTube, Vimeo, and all video platforms. Features include:
+  - Smooth slider control
+  - Quick preset buttons
+  - Custom speed input
+  - Keyboard shortcuts support
+  - Remembers your preferences
+
+📂 TAB MANAGEMENT
+
+• Smart Tab Groups
+  Save and restore entire browsing sessions with one click. Perfect for managing different projects, research topics, or work contexts. Never lose your place again.
+
+• Batch Operations
+  Select multiple tabs at once and organize them into named groups. Switch between work, study, and personal browsing contexts effortlessly.
+
+🎨 BEAUTIFUL DESIGN
+
+• Modern Dark Interface
+  Sleek pitch-black theme with vibrant orange accents that's easy on the eyes during long work sessions.
+
+• Intuitive Controls
+  Clean, organized interface with collapsible sections. Everything you need is just one click away.
+
+• Draggable Panels
+  All floating panels can be moved and resized to fit your workflow perfectly.
+
+🔒 PRIVACY FIRST
+
+• No Data Collection
+  Tasko doesn't collect, store, or transmit any personal data. Everything stays on your device.
+
+• Local Storage Only
+  All preferences, tab groups, and settings are stored locally using Chrome's secure storage.
+
+• Open Source
+  Full source code available on GitHub for complete transparency. Verify exactly what the extension does.
+
+• Optional Features
+  AI features require your own API keys, giving you complete control over your data.
+
+⚡ PERFORMANCE
+
+• Lightweight & Fast
+  Built with modern web technologies for minimal resource usage and maximum performance.
+
+• Manifest V3
+  Uses the latest Chrome extension architecture for enhanced security and efficiency.
+
+• No Background Drain
+  Smart resource management ensures Tasko doesn't slow down your browser.
+
+🎓 PERFECT FOR
+
+• Students researching and studying online
+• Professionals managing multiple projects
+• Content creators watching tutorials
+• Developers learning new technologies
+• Anyone who wants to stay focused and productive
+
+📱 HOW TO USE
+
+1. Click the Tasko icon in your toolbar
+2. Enable the features you want to use
+3. Customize settings to match your workflow
+4. Stay focused and productive!
+
+🆘 SUPPORT
+
+Need help? Found a bug? Have a feature request?
+• Visit our GitHub repository
+• Open an issue for support
+• Check the documentation
+• Review the privacy policy
+
+🌟 WHY CHOOSE TASKO?
+
+Unlike other productivity extensions that focus on just one aspect, Tasko provides a complete toolkit for modern web browsing. Whether you're trying to learn faster, work more efficiently, or simply stay focused, Tasko has the tools you need.
+
+No subscriptions. No data collection. No compromises.
+
+Just pure productivity and learning enhancement, the way it should be.
+
+---
+
+Download Tasko today and transform your browsing experience! 🚀
+
+================================================================================
+
+SHORT DESCRIPTION (For promotional materials):
+--------------------------------------------------------------------------------
+
+Tasko: Your ultimate productivity companion. Block ads, control video speeds, stay focused with AI-powered phone detection, learn with AI assistance, and manage tabs effortlessly. Privacy-first, open-source, and completely free.
+
+================================================================================
+
+TAGLINE OPTIONS:
+--------------------------------------------------------------------------------
+
+1. "Stay Focused. Learn Faster. Browse Better."
+2. "Productivity and Learning, Simplified"
+3. "Your AI-Powered Productivity Companion"
+4. "Focus. Learn. Achieve."
+5. "Transform Your Browsing Experience"
+
+================================================================================
+
+CATEGORY: Productivity
+
+LANGUAGE: English
+
+================================================================================

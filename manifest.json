@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Tasko",
   "version": "1.0.0",
-  "description": "Learning utilities and productivity features for all browsers",
+  "description": "Boost productivity with AI learning, ad blocking, video speed control, focus detection, and smart tab management. Privacy-first and open source.",
   "permissions": [
     "storage",
     "tabs",
