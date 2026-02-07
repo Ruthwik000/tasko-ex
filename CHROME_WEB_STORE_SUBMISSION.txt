@@ -1,0 +1,158 @@
+================================================================================
+TASKO - CHROME WEB STORE SUBMISSION GUIDE
+================================================================================
+
+SINGLE PURPOSE DESCRIPTION (0/1000 characters):
+--------------------------------------------------------------------------------
+Tasko is a productivity and learning enhancement tool that helps users stay 
+focused while browsing, control video playback speeds, block distracting 
+content, and learn from web pages using AI assistance.
+
+
+PERMISSION JUSTIFICATIONS:
+================================================================================
+
+storage justification (0/1000 characters):
+--------------------------------------------------------------------------------
+Used to save user preferences, toggle states, tab groups, and extension 
+settings locally on the user's device. No data is transmitted externally.
+
+
+tabs justification (0/1000 characters):
+--------------------------------------------------------------------------------
+Required to manage tab groups, save and restore browsing sessions, and inject 
+content scripts into active tabs for feature functionality.
+
+
+declarativeNetRequest justification (0/1000 characters):
+--------------------------------------------------------------------------------
+Used to block ads and trackers on websites, particularly YouTube ads, to 
+improve page load speed and user experience without collecting any user data.
+
+
+declarativeNetRequestWithHostAccess justification (0/1000 characters):
+--------------------------------------------------------------------------------
+Required to apply ad blocking rules across all websites that the user visits, 
+enabling the Speed Improver and Ad Blocker features to function properly.
+
+
+scripting justification (0/1000 characters):
+--------------------------------------------------------------------------------
+Needed to inject content scripts that provide features like video speed 
+control, focus mode, learning agent UI, and nuclear mode on web pages.
+
+
+activeTab justification (0/1000 characters):
+--------------------------------------------------------------------------------
+Used to access the current tab's content for features like Learning Agent 
+(page analysis), Focus Detection, and Speed Improver that operate on the 
+active page.
+
+
+webNavigation justification (0/1000 characters):
+--------------------------------------------------------------------------------
+Required for Nuclear Mode feature to monitor and block navigation to 
+non-whitelisted websites during focused work sessions.
+
+
+offscreen justification (0/1000 characters):
+--------------------------------------------------------------------------------
+Used by Focus Detection feature to access the webcam for AI-powered mobile 
+phone detection, helping users maintain focus during work sessions.
+
+
+notifications justification (0/1000 characters):
+--------------------------------------------------------------------------------
+Used to alert users when Focus Detection identifies mobile phone usage, 
+helping them stay focused on their work.
+
+
+Host permission justification (<all_urls>) (0/1000 characters):
+--------------------------------------------------------------------------------
+Required for features to work across all websites: Ad Blocker needs to block 
+ads on any site, Speed Improver controls videos on any platform, Learning 
+Agent analyzes content on any page, and Focus Mode works on YouTube and other 
+video sites. No user data is collected or transmitted.
+
+
+REMOTE CODE USAGE:
+================================================================================
+
+Are you using remote code?
+☑ Yes, I am using remote code
+
+Justification (0/1000 characters):
+--------------------------------------------------------------------------------
+The Learning Agent feature uses the Groq API (https://api.groq.com) to provide 
+AI-powered page content analysis. The API key is stored locally and user 
+queries are sent to Groq's servers for processing. No personal data is 
+collected or stored. Users must provide their own API key.
+
+
+DATA USAGE:
+================================================================================
+
+What user data do you plan to collect from users now or in the future?
+
+☑ Web History
+  The list of web pages a user has visited, as well as associated data such 
+  as page title and time of visit
+
+☑ Website content
+  For example, text, images, sounds, videos, or hyperlinks
+
+
+I certify that the following disclosures are true:
+
+☑ I do not sell or transfer user data to third parties, outside of the 
+  approved use cases
+
+☑ I do not use or transfer user data for purposes that are unrelated to my 
+  item's single purpose
+
+☑ I do not use or transfer user data to determine creditworthiness or for 
+  lending purposes
+
+
+PRIVACY POLICY:
+================================================================================
+
+Privacy policy URL (0/2,048 characters):
+--------------------------------------------------------------------------------
+https://raw.githubusercontent.com/Ruthwik000/tasko-ex/main/chromeEX/externalfiles/PRIVACY_POLICY.md
+
+OR (if you want to host it on GitHub Pages):
+https://ruthwik000.github.io/tasko-ex/privacy-policy
+
+Note: The privacy policy is located in: chromeEX/externalfiles/PRIVACY_POLICY.md
+
+
+ADDITIONAL NOTES:
+================================================================================
+
+1. Make sure to build the extension before uploading:
+   npm run build
+
+2. Upload the dist/ folder as a ZIP file
+
+3. Prepare screenshots (1280x800 or 640x400):
+   - Main popup interface
+   - Speed Improver in action
+   - Focus Detection panel
+   - Learning Agent chat
+   - Nuclear Mode settings
+
+4. Prepare promotional images:
+   - Small tile: 440x280
+   - Large tile: 920x680 (optional)
+   - Marquee: 1400x560 (optional)
+
+5. Category: Productivity
+
+6. Language: English
+
+7. Visibility: Public
+
+================================================================================
+END OF SUBMISSION GUIDE
+================================================================================
