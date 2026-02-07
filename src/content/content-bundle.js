@@ -3721,8 +3721,30 @@ function initSpeedImprover() {
     return null;
   }
 
-  // Create panel
-  panel = document.createElement('div');
+  // Check if video exists before creating panel
+  function checkForVideoAndCreatePanel() {
+    const foundVideo = findVideo();
+    if (foundVideo && !panel) {
+      createPanel();
+      video = foundVideo;
+      bindRateChangeListener();
+      updateVideo();
+    } else if (!foundVideo && panel) {
+      // Hide panel if video is removed
+      if (panel.parentNode) {
+        panel.style.display = 'none';
+      }
+    } else if (foundVideo && panel) {
+      // Show panel if video is found again
+      panel.style.display = 'flex';
+    }
+  }
+
+  // Create panel function
+  function createPanel() {
+    if (panel) return; // Don't create if already exists
+    
+    panel = document.createElement('div');
   panel.id = 'speed-control-panel';
   panel.style.cssText = `
     position: fixed;
@@ -3848,9 +3870,15 @@ function initSpeedImprover() {
   `;
 
   document.body.appendChild(panel);
+  
+  // Initialize UI state
+  initializePanelEvents();
+  updateCollapsedState();
+  }
 
-  const body = document.getElementById('speed-body');
-  const collapseBtn = document.getElementById('collapse-speed-panel');
+  // Initialize all panel event listeners
+  function initializePanelEvents() {
+    if (!panel) return;
 
   // Add resize handle
   const resizeHandle = document.createElement('div');
@@ -3868,172 +3896,8 @@ function initSpeedImprover() {
   `;
   panel.appendChild(resizeHandle);
 
-  // Find and monitor video
-  function updateVideo() {
-    const nextVideo = findVideo();
-    const statusEl = document.getElementById('video-status');
-    
-    if (nextVideo !== video) {
-      detachRateChangeListener();
-      video = nextVideo;
-      bindRateChangeListener();
-    }
-
-    if (video) {
-      statusEl.textContent = `Video found: ${video.videoWidth}×${video.videoHeight}`;
-      statusEl.style.color = '#10B981';
-      
-      // Apply current speed
-      video.playbackRate = currentSpeed;
-    } else {
-      statusEl.textContent = 'No video found on page';
-      statusEl.style.color = '#EF4444';
-    }
-  }
-
-  function bindRateChangeListener() {
-    if (!video) return;
-
-    rateChangeHandler = () => {
-      if (Math.abs(video.playbackRate - currentSpeed) > 0.01) {
-        currentSpeed = video.playbackRate;
-        updateUI();
-      }
-    };
-
-    video.addEventListener('ratechange', rateChangeHandler);
-  }
-
-  function detachRateChangeListener() {
-    if (video && rateChangeHandler) {
-      video.removeEventListener('ratechange', rateChangeHandler);
-    }
-    rateChangeHandler = null;
-  }
-
-  // Update UI elements
-  function updateUI() {
-    document.getElementById('speed-slider').value = currentSpeed;
-    document.getElementById('speed-input').value = currentSpeed;
-    
-    // Update slider background
-    const slider = document.getElementById('speed-slider');
-    const percentage = ((currentSpeed - 0.25) / (16 - 0.25)) * 100;
-    slider.style.background = `linear-gradient(to right, #3B82F6 0%, #3B82F6 ${percentage}%, #4B5563 ${percentage}%, #4B5563 100%)`;
-  }
-
-  function updateCollapsedState() {
-    if (!body || !collapseBtn) return;
-
-    const title = document.getElementById('speed-title');
-    const collapsibleButtons = document.querySelectorAll('.header-btn-collapsible');
-    const header = document.getElementById('speed-header');
-
-    if (isCollapsed) {
-      body.style.display = 'none';
-      panel.style.minHeight = '50px';
-      panel.style.height = '50px';
-      panel.style.width = '50px';
-      panel.style.minWidth = '50px';
-      panel.style.borderRadius = '50%';
-      panel.style.padding = '0';
-      panel.style.cursor = 'move';
-      
-      // Hide resize handle when minimized
-      resizeHandle.style.display = 'none';
-      
-      // Hide title and other buttons
-      if (title) title.style.display = 'none';
-      collapsibleButtons.forEach(btn => btn.style.display = 'none');
-      
-      // Update header styling
-      header.style.marginBottom = '0';
-      header.style.paddingBottom = '0';
-      header.style.borderBottom = 'none';
-      header.style.justifyContent = 'center';
-      header.style.cursor = 'move';
-      
-      collapseBtn.textContent = '+';
-      collapseBtn.title = 'Expand';
-    } else {
-      body.style.display = 'flex';
-      panel.style.minHeight = '180px';
-      panel.style.height = '';
-      panel.style.width = '320px';
-      panel.style.minWidth = '280px';
-      panel.style.borderRadius = '12px';
-      panel.style.padding = '14px';
-      panel.style.cursor = 'default';
-      
-      // Show resize handle when expanded
-      resizeHandle.style.display = 'block';
-      
-      // Show title and other buttons
-      if (title) title.style.display = 'block';
-      collapsibleButtons.forEach(btn => btn.style.display = 'flex');
-      
-      // Restore header styling
-      header.style.marginBottom = '14px';
-      header.style.paddingBottom = '12px';
-      header.style.borderBottom = '1px solid rgba(255,255,255,0.1)';
-      header.style.justifyContent = 'space-between';
-      header.style.cursor = 'move';
-      
-      collapseBtn.textContent = '–';
-      collapseBtn.title = 'Minimize';
-    }
-  }
-
-  function toggleCollapse() {
-    isCollapsed = !isCollapsed;
-    updateCollapsedState();
-    browserAPI.storage.local.set({ [COLLAPSE_KEY]: isCollapsed });
-  }
-
-  browserAPI.storage.local.get([COLLAPSE_KEY], (result) => {
-    if (typeof result[COLLAPSE_KEY] === 'boolean') {
-      isCollapsed = result[COLLAPSE_KEY];
-    }
-    updateCollapsedState();
-  });
-
-  // Set speed
-  function setSpeed(speed) {
-    speed = Math.max(0.25, Math.min(16, speed));
-    currentSpeed = speed;
-    
-    if (video) {
-      video.playbackRate = speed;
-    }
-    
-    updateUI();
-  }
-
-  function resetPlaybackRateForAllVideos() {
-    document.querySelectorAll('video').forEach(v => {
-      if (v.playbackRate !== 1) {
-        v.playbackRate = 1;
-      }
-    });
-  }
-
-  function stopResetWatcher() {
-    if (resetWatcher) {
-      clearInterval(resetWatcher);
-      resetWatcher = null;
-    }
-  }
-
-  function startResetWatcher() {
-    resetPlaybackRateForAllVideos();
-    stopResetWatcher();
-    resetWatcher = setInterval(resetPlaybackRateForAllVideos, 1000);
-    setTimeout(stopResetWatcher, 5000);
-  }
-
-  // Check for video periodically
-  videoCheckInterval = setInterval(updateVideo, 1000);
-  updateVideo();
+  const body = document.getElementById('speed-body');
+  const collapseBtn = document.getElementById('collapse-speed-panel');
 
   // Event Listeners
 
@@ -4269,6 +4133,182 @@ function initSpeedImprover() {
     applyBtn.style.transform = 'scale(1)';
     applyBtn.style.boxShadow = 'none';
   });
+
+  // Load collapsed state
+  browserAPI.storage.local.get([COLLAPSE_KEY], (result) => {
+    if (typeof result[COLLAPSE_KEY] === 'boolean') {
+      isCollapsed = result[COLLAPSE_KEY];
+    }
+    updateCollapsedState();
+  });
+  }
+
+  // Find and monitor video
+  function updateVideo() {
+    if (!panel) return;
+    const nextVideo = findVideo();
+    const statusEl = document.getElementById('video-status');
+    
+    if (nextVideo !== video) {
+      detachRateChangeListener();
+      video = nextVideo;
+      bindRateChangeListener();
+    }
+
+    if (video) {
+      statusEl.textContent = `Video found: ${video.videoWidth}×${video.videoHeight}`;
+      statusEl.style.color = '#10B981';
+      
+      // Apply current speed
+      video.playbackRate = currentSpeed;
+    } else {
+      statusEl.textContent = 'No video found on page';
+      statusEl.style.color = '#EF4444';
+    }
+  }
+
+  function bindRateChangeListener() {
+    if (!video) return;
+
+    rateChangeHandler = () => {
+      if (Math.abs(video.playbackRate - currentSpeed) > 0.01) {
+        currentSpeed = video.playbackRate;
+        updateUI();
+      }
+    };
+
+    video.addEventListener('ratechange', rateChangeHandler);
+  }
+
+  function detachRateChangeListener() {
+    if (video && rateChangeHandler) {
+      video.removeEventListener('ratechange', rateChangeHandler);
+    }
+    rateChangeHandler = null;
+  }
+
+  // Update UI elements
+  function updateUI() {
+    document.getElementById('speed-slider').value = currentSpeed;
+    document.getElementById('speed-input').value = currentSpeed;
+    
+    // Update slider background
+    const slider = document.getElementById('speed-slider');
+    const percentage = ((currentSpeed - 0.25) / (16 - 0.25)) * 100;
+    slider.style.background = `linear-gradient(to right, #3B82F6 0%, #3B82F6 ${percentage}%, #4B5563 ${percentage}%, #4B5563 100%)`;
+  }
+
+  function updateCollapsedState() {
+    if (!panel) return;
+    
+    const body = document.getElementById('speed-body');
+    const collapseBtn = document.getElementById('collapse-speed-panel');
+    const resizeHandle = document.getElementById('resize-handle-speed');
+    
+    if (!body || !collapseBtn) return;
+
+    const title = document.getElementById('speed-title');
+    const collapsibleButtons = document.querySelectorAll('.header-btn-collapsible');
+    const header = document.getElementById('speed-header');
+
+    if (isCollapsed) {
+      body.style.display = 'none';
+      panel.style.minHeight = '50px';
+      panel.style.height = '50px';
+      panel.style.width = '50px';
+      panel.style.minWidth = '50px';
+      panel.style.borderRadius = '50%';
+      panel.style.padding = '0';
+      panel.style.cursor = 'move';
+      
+      // Hide resize handle when minimized
+      resizeHandle.style.display = 'none';
+      
+      // Hide title and other buttons
+      if (title) title.style.display = 'none';
+      collapsibleButtons.forEach(btn => btn.style.display = 'none');
+      
+      // Update header styling
+      header.style.marginBottom = '0';
+      header.style.paddingBottom = '0';
+      header.style.borderBottom = 'none';
+      header.style.justifyContent = 'center';
+      header.style.cursor = 'move';
+      
+      collapseBtn.textContent = '+';
+      collapseBtn.title = 'Expand';
+    } else {
+      body.style.display = 'flex';
+      panel.style.minHeight = '180px';
+      panel.style.height = '';
+      panel.style.width = '320px';
+      panel.style.minWidth = '280px';
+      panel.style.borderRadius = '12px';
+      panel.style.padding = '14px';
+      panel.style.cursor = 'default';
+      
+      // Show resize handle when expanded
+      resizeHandle.style.display = 'block';
+      
+      // Show title and other buttons
+      if (title) title.style.display = 'block';
+      collapsibleButtons.forEach(btn => btn.style.display = 'flex');
+      
+      // Restore header styling
+      header.style.marginBottom = '14px';
+      header.style.paddingBottom = '12px';
+      header.style.borderBottom = '1px solid rgba(255,255,255,0.1)';
+      header.style.justifyContent = 'space-between';
+      header.style.cursor = 'move';
+      
+      collapseBtn.textContent = '–';
+      collapseBtn.title = 'Minimize';
+    }
+  }
+
+  function toggleCollapse() {
+    isCollapsed = !isCollapsed;
+    updateCollapsedState();
+    browserAPI.storage.local.set({ [COLLAPSE_KEY]: isCollapsed });
+  }
+
+  // Set speed
+  function setSpeed(speed) {
+    speed = Math.max(0.25, Math.min(16, speed));
+    currentSpeed = speed;
+    
+    if (video) {
+      video.playbackRate = speed;
+    }
+    
+    updateUI();
+  }
+
+  function resetPlaybackRateForAllVideos() {
+    document.querySelectorAll('video').forEach(v => {
+      if (v.playbackRate !== 1) {
+        v.playbackRate = 1;
+      }
+    });
+  }
+
+  function stopResetWatcher() {
+    if (resetWatcher) {
+      clearInterval(resetWatcher);
+      resetWatcher = null;
+    }
+  }
+
+  function startResetWatcher() {
+    resetPlaybackRateForAllVideos();
+    stopResetWatcher();
+    resetWatcher = setInterval(resetPlaybackRateForAllVideos, 1000);
+    setTimeout(stopResetWatcher, 5000);
+  }
+
+  // Check for video periodically and create/show panel only when video exists
+  videoCheckInterval = setInterval(checkForVideoAndCreatePanel, 1000);
+  checkForVideoAndCreatePanel();
 
   function teardown() {
     if (panel && panel.parentNode) {
