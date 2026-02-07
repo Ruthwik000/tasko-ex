@@ -1,5 +1,4 @@
 // Background Service Worker
-import { clearCache } from './handlers/cache-handler.js';
 import { handleAdBlocker } from './handlers/adblock-handler.js';
 
 // ============================================
@@ -106,13 +105,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     sendResponse({ success: true });
   }
 
-  if (message.type === 'CLEAR_CACHE') {
-    clearCache().then(() => {
-      sendResponse({ success: true });
-    });
-    return true; // Keep channel open for async response
-  }
-
   // Nuclear Mode coordination
   if (message.type === 'NUCLEAR_MODE_CHECK') {
     chrome.storage.local.get(['nuclearMode'], (result) => {
@@ -133,75 +125,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         });
       });
       sendResponse({ success: true });
-    });
-    return true;
-  }
-
-  if (message.type === 'GET_COOKIES') {
-    chrome.cookies.getAll({ url: message.url }, (cookies) => {
-      sendResponse({ cookies });
-    });
-    return true;
-  }
-
-  if (message.type === 'SET_COOKIE') {
-    const cookieDetails = {
-      url: message.url,
-      name: message.cookie.name,
-      value: message.cookie.value,
-      domain: message.cookie.domain,
-      path: message.cookie.path || '/',
-      secure: message.cookie.secure || false,
-      httpOnly: message.cookie.httpOnly || false,
-      sameSite: message.cookie.sameSite || 'no_restriction'
-    };
-
-    if (message.cookie.expirationDate) {
-      cookieDetails.expirationDate = message.cookie.expirationDate;
-    }
-
-    chrome.cookies.set(cookieDetails, (cookie) => {
-      if (chrome.runtime.lastError) {
-        sendResponse({ success: false, error: chrome.runtime.lastError.message });
-      } else {
-        sendResponse({ success: true, cookie });
-      }
-    });
-    return true;
-  }
-
-  if (message.type === 'REMOVE_COOKIE') {
-    const url = message.url;
-    const name = message.name;
-    const domain = message.domain;
-
-    chrome.cookies.remove({ url, name }, () => {
-      if (chrome.runtime.lastError) {
-        sendResponse({ success: false, error: chrome.runtime.lastError.message });
-      } else {
-        sendResponse({ success: true });
-      }
-    });
-    return true;
-  }
-
-  if (message.type === 'DELETE_ALL_COOKIES') {
-    chrome.cookies.getAll({ url: message.url }, (cookies) => {
-      let removed = 0;
-      cookies.forEach(cookie => {
-        chrome.cookies.remove({
-          url: message.url,
-          name: cookie.name
-        }, () => {
-          removed++;
-          if (removed === cookies.length) {
-            sendResponse({ success: true });
-          }
-        });
-      });
-      if (cookies.length === 0) {
-        sendResponse({ success: true });
-      }
     });
     return true;
   }
@@ -252,30 +175,6 @@ async function handleToggleChange(key, value) {
     });
   });
 }
-
-// Integration hooks for teammate agents
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  // GitHub Agent Hook
-  if (message.type === 'GITHUB_AGENT_ACTION') {
-    // Placeholder: GitHub agent will implement this
-    console.log('GitHub Agent hook triggered');
-    sendResponse({ status: 'pending_integration' });
-  }
-
-  // AWS Agent Hook
-  if (message.type === 'AWS_AGENT_ACTION') {
-    // Placeholder: AWS agent will implement this
-    console.log('AWS Agent hook triggered');
-    sendResponse({ status: 'pending_integration' });
-  }
-
-  // Learning Agent Hook
-  if (message.type === 'LEARNING_AGENT_ACTION') {
-    // Placeholder: Learning agent will implement this
-    console.log('Learning Agent hook triggered');
-    sendResponse({ status: 'pending_integration' });
-  }
-});
 
 console.log('Background service worker loaded');
 

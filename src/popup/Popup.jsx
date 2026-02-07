@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import DeveloperTools from './sections/DeveloperTools';
 import LearningTools from './sections/LearningTools';
 import ProductivityTools from './sections/ProductivityTools';
 import StorageSection from './sections/StorageSection';
@@ -35,20 +34,13 @@ const Popup = () => {
   };
 
   return (
-    <div className="bg-gray-900 min-h-full text-gray-100">
-      <div className="bg-gray-800 border-b border-gray-700 p-4">
-        <h1 className="text-lg font-semibold text-white">ExPro</h1>
-        <p className="text-xs text-gray-400 mt-1">Control Center</p>
+    <div className="bg-black min-h-full text-gray-100">
+      <div className="bg-gradient-to-r from-orange-500 to-orange-600 border-b border-orange-700 p-4">
+        <h1 className="text-lg font-semibold text-white">Tasko</h1>
+        <p className="text-xs text-orange-100 mt-1">Control Center</p>
       </div>
 
       <div className="p-3 space-y-2">
-        <DeveloperTools
-          expanded={expandedSection === 'developer'}
-          onToggle={() => toggleSection('developer')}
-          toggles={toggles}
-          onToggleChange={handleToggle}
-        />
-
         <LearningTools
           expanded={expandedSection === 'learning'}
           onToggle={() => toggleSection('learning')}

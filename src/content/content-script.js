@@ -1,14 +1,9 @@
 // Content Script - Injected into all pages
-import { initFontFinder } from './features/font-finder.js';
-import { initColorFinder } from './features/color-finder.js';
-import { initEditCookie } from './features/edit-cookie.js';
-import { initCheckSEO } from './features/check-seo.js';
 import { initFocusMode } from './features/focus-mode.js';
 import { initFocusDetection } from './features/focus-detection.js';
 import { initNuclearMode } from './features/nuclear-mode.js';
 import { initSpeedImprover } from './features/speed-improver.js';
 import { initYouTubeAdBlock } from './features/youtube-adblock.js';
-import { initGitHubChatbotUI } from './features/github-chatbot-ui.js';
 import { initLearningAgentUI } from './features/learning-agent-ui.js'; // Learning Agent with markdown support
 
 // Cross-browser API compatibility
@@ -172,18 +167,6 @@ function handleFeatureToggle(feature, enabled) {
 
   // Initialize feature based on toggle
   switch (feature) {
-    case 'fontFinder':
-      activeFeatures[feature] = initFontFinder();
-      break;
-    case 'colorFinder':
-      activeFeatures[feature] = initColorFinder();
-      break;
-    case 'editCookie':
-      activeFeatures[feature] = initEditCookie();
-      break;
-    case 'checkSEO':
-      activeFeatures[feature] = initCheckSEO();
-      break;
     case 'focusMode':
       activeFeatures[feature] = initFocusMode();
       break;
@@ -199,12 +182,6 @@ function handleFeatureToggle(feature, enabled) {
     case 'adBlocker':
       // YouTube-specific ad blocking
       activeFeatures[feature] = initYouTubeAdBlock();
-      break;
-    case 'githubAgent':
-      // GitHub Agent with floating chatbot UI
-      if (window.location.hostname.includes('github.com')) {
-        activeFeatures[feature] = initGitHubChatbotUI();
-      }
       break;
     case 'learningAgent':
       // Learning Agent - Universal page content analyzer
