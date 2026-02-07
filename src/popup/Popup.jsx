@@ -14,6 +14,22 @@ const Popup = () => {
         setToggles(result.toggles);
       }
     });
+
+    // Listen for storage changes
+    const handleStorageChange = (changes, namespace) => {
+      if (namespace === 'sync' && changes.toggles) {
+        if (changes.toggles.newValue) {
+          setToggles(changes.toggles.newValue);
+        }
+      }
+    };
+
+    chrome.storage.onChanged.addListener(handleStorageChange);
+
+    // Cleanup listener on unmount
+    return () => {
+      chrome.storage.onChanged.removeListener(handleStorageChange);
+    };
   }, []);
 
   const handleToggle = (key, value) => {
