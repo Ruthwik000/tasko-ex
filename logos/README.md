@@ -1,6 +1,6 @@
 # Logos Folder
 
-This folder contains logo images for various features in the ExPro Chrome Extension.
+This folder contains logo images for various features in the Tasko Chrome Extension.
 
 ## Required Logo Files
 

@@ -1,190 +1,318 @@
-# ExPro - Chrome Extension
+# Tasko - Chrome Extension
 
-A Chrome Extension (Manifest V3) providing developer tools, learning utilities, and productivity features through a minimal popup with rich in-page UIs.
+<div align="center">
 
-## Quick Start
+**A powerful Chrome extension for learning, productivity, and focus management**
+
+[![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-orange?style=flat&logo=google-chrome)](https://chrome.google.com/webstore)
+[![Manifest V3](https://img.shields.io/badge/Manifest-V3-blue?style=flat)](https://developer.chrome.com/docs/extensions/mv3/)
+[![License](https://img.shields.io/badge/License-MIT-green?style=flat)](LICENSE)
+
+</div>
+
+---
+
+## 🎯 About Tasko
+
+Tasko is a modern Chrome extension designed to enhance your productivity and learning experience. With AI-powered features, intelligent ad blocking, and focus management tools, Tasko helps you stay on task and learn more effectively while browsing the web.
+
+### Key Highlights
+
+- 🎓 **AI Learning Assistant** - Ask questions about any webpage
+- 🚀 **Performance Optimization** - Faster page loads with smart blocking
+- 🎯 **Focus Management** - Stay productive with AI-powered detection
+- 📂 **Tab Organization** - Save and restore tab groups effortlessly
+- 🎨 **Modern Dark UI** - Sleek pitch black interface with orange accents
+
+---
+
+## ✨ Features
+
+### 🎓 Learning Tools
+
+#### **Ad Blocker**
+Block ads and trackers across all websites for a cleaner, faster browsing experience.
+- YouTube-specific ad blocking
+- Lightweight and efficient
+- Declarative Net Request API
+- No performance impact
+
+#### **Speed Improver**
+Optimize page loading for faster browsing and reduced bandwidth usage.
+- Defer image loading
+- Block heavy scripts
+- Reduce data consumption
+- Improve page performance
+
+#### **Learning Agent** 🤖
+AI-powered assistant that helps you understand any webpage content.
+- Ask questions about page content
+- Get instant AI-generated answers
+- Powered by Groq API
+- Beautiful markdown formatting
+- Floating chat interface
+- Context-aware responses
+
+### 💼 Productivity Tools
+
+#### **YouTube Focus Mode** 🎯
+Remove distractions and stay focused while watching YouTube videos.
+- Hide YouTube Shorts
+- Remove recommendations
+- Hide comments section
+- Minimize sidebar clutter
+- Customizable focus panel
+- One-click activation
+
+#### **Focus Detection** 📹
+AI-powered webcam monitoring to detect phone usage and keep you focused.
+- Real-time phone detection
+- Roboflow AI integration
+- Visual bounding boxes
+- Alert sounds on detection
+- 60% confidence threshold
+- Privacy-focused (local processing)
+
+#### **Nuclear Mode** ☢️
+Ultimate focus mode that blocks all non-whitelisted websites.
+- Whitelist essential sites
+- Set timer for work sessions
+- Automatic deactivation
+- Perfect for deep work
+- Pomodoro-friendly
+- Block distractions completely
+
+### 📂 Tab Manager
+
+Organize and manage your browsing sessions efficiently.
+- **Save Tab Groups** - Create named collections of tabs
+- **Restore Sessions** - One-click restoration of saved groups
+- **Batch Selection** - Select multiple tabs at once
+- **Session Tracking** - See when groups were created
+- **Local Storage** - All data stored securely on your device
+
+---
+
+## 🚀 Installation
+
+### Option 1: Chrome Web Store (Coming Soon)
+1. Visit the Chrome Web Store
+2. Search for "Tasko"
+3. Click "Add to Chrome"
+4. Start using Tasko!
+
+### Option 2: Manual Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/Ruthwik000/tasko-ex.git
+   cd tasko-ex/chromeEX
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Build the extension**
+   ```bash
+   npm run build
+   ```
+
+4. **Load in Chrome**
+   - Open `chrome://extensions/`
+   - Enable "Developer mode" (top right toggle)
+   - Click "Load unpacked"
+   - Select the `dist/` folder
+   - Tasko is now installed!
+
+---
+
+## 📖 Quick Start Guide
+
+### 1. Learning Agent Setup
+
+1. Click the Tasko icon in your toolbar
+2. Enable "Learning Agent" toggle
+3. Visit [Groq Console](https://console.groq.com) to get a free API key
+4. Click the floating chat icon on any webpage
+5. Enter your API key when prompted
+6. Start asking questions!
+
+**Example Questions:**
+- "Summarize this article"
+- "What are the main points?"
+- "Explain this concept in simple terms"
+
+### 2. Focus Detection Setup
+
+1. Enable "Focus Detection" in Tasko popup
+2. Grant camera permissions when prompted
+3. A floating panel appears showing your webcam
+4. AI detects if you're using your phone
+5. Get instant alerts to refocus
+
+### 3. Nuclear Mode Setup
+
+1. Enable "Nuclear Mode" toggle
+2. Add trusted sites to whitelist:
+   - `github.com`
+   - `stackoverflow.com`
+   - `docs.google.com`
+3. Set a timer (e.g., 25 minutes)
+4. Click "Activate Nuclear Mode"
+5. All other sites are blocked until timer expires
+
+### 4. Tab Manager
+
+1. Open "Tab Manager" section
+2. Enter a group name (e.g., "Research Project")
+3. Select tabs to save
+4. Click "Save Group"
+5. Restore anytime with one click
+
+---
+
+## 🛠️ Development
+
+### Prerequisites
+
+- Node.js v16 or higher
+- npm or yarn
+- Chrome browser
+
+### Setup
 
 ```bash
+# Clone repository
+git clone https://github.com/Ruthwik000/tasko-ex.git
+cd tasko-ex/chromeEX
+
 # Install dependencies
 npm install
 
-# Build extension
+# Build for production
 npm run build
-
-# Load in Chrome
-1. Open chrome://extensions/
-2. Enable "Developer mode"
-3. Click "Load unpacked"
-4. Select the `dist` folder
-```
-
-## Architecture
-
-- **Popup**: React + Tailwind control center (minimal UI)
-- **Background**: Service worker for message routing and background tasks
-- **Content Scripts**: Feature injection with floating panels in web pages
-- **Storage**: chrome.storage.sync for toggles, chrome.storage.local for data
-
-## Features
-
-### Developer Tools
-- **Auto Clear Cache** - Automatically clear cache on page refresh
-- **Edit Cookie** - Floating panel to view/edit/delete cookies with search and filtering
-- **Check SEO** - Basic SEO analysis overlay with meta tags and heading structure
-- **Font Finder** - Hover to see font details with copy functionality
-- **Color Finder** - Professional color picker with eyedropper, history, and webpage analyzer
-- **GitHub Agent** - AI-powered GitHub repository assistant with chatbot UI (Groq API)
-
-### Learning Tools
-- **Ad Blocker** - Block ads and trackers on websites
-- **Speed Improver** - Defer images, block heavy scripts
-- **Learning Agent** - AI assistant to answer questions about any page
-
-### Productivity Tools
-- **YouTube Focus Mode** - Remove distractions, block shorts
-- **Focus Detection** - Detect mobile phone usage via webcam
-- **Nuclear Mode** - Block non-whitelisted sites with timer
-
-### Tab Manager
-- **Save Tab Groups** - Collect and save current tabs with a custom name
-- **Restore Tab Groups** - Restore saved tab groups with one click
-- **Manage Groups** - View, delete, and organize saved tab groups
-- **Select Tabs** - Choose which tabs to save in a group
-
-## Key Features Detail
-
-### Color Finder
-- Professional color picker with multiple modes
-- Eyedropper tool to pick colors from any webpage
-- Color format conversion (HEX, RGB, HSL, HSV, CMYK)
-- Color history with 50-color storage
-- Webpage color analyzer to extract all colors from current page
-- Clean, professional UI with muted color palette
-
-### Learning Agent
-- AI assistant to answer questions about any page
-- Works on any webpage with smart content extraction
-- Floating, draggable, resizable chat interface
-- Markdown rendering for formatted responses
-- Secure API key storage in chrome.storage.local
-- Positioned at top-right for easy access
-
-### YouTube Focus Mode
-- Remove distractions and block shorts on YouTube
-- Clean viewing experience for focused learning
-- Hides recommended videos and distracting elements
-- Toggle on/off from popup
-
-### Focus Detection
-- Detect mobile phone usage via webcam
-- Real-time alerts when phone detected (>60% confidence)
-- Cross-tab alert system - alerts appear on all open tabs
-- Visual feedback with bounding boxes
-- Uses offscreen document for camera access
-- Helps maintain focus during work sessions
-
-### GitHub Agent
-- AI-powered GitHub repository assistant
-- Analyzes repository structure, files, and issues
-- Floating chatbot UI with markdown support
-- Context-aware responses about current GitHub page
-- Groq API integration for intelligent responses
-- Draggable and resizable interface
-
-### Nuclear Mode
-- Block non-whitelisted sites with timer
-- Timer-based auto-deactivation with countdown display
-- Blocks new tabs and navigation to non-whitelisted sites
-- Add/remove sites from whitelist easily
-- Floating timer panel shows remaining time
-- Managed through chrome.webNavigation API
-
-### Ad Blocker
-- Block ads and trackers on websites
-- Uses declarative net request rules
-- Lightweight and efficient blocking
-- Toggle on/off from popup
-
-### Tab Manager
-- Save current open tabs as named groups
-- Select specific tabs to include in a group
-- Restore all tabs from a saved group with one click
-- View tab previews with favicons and titles
-- Delete individual groups or clear all groups
-- Persistent storage of tab groups across sessions
-
-## Project Structure
-
-```
-├── src/
-│   ├── popup/              # React popup UI (Vite build)
-│   │   ├── Popup.jsx       # Main component
-│   │   ├── components/     # Reusable components
-│   │   └── sections/       # Feature sections
-│   ├── background/         # Service worker
-│   │   ├── service-worker.js
-│   │   └── handlers/       # Background handlers
-│   └── content/            # Content scripts
-│       ├── content-script.js       # Source
-│       ├── content-bundle.js       # Bundled output
-│       └── features/               # Feature implementations
-├── rules/                  # Declarative Net Request rules
-├── icons/                  # Extension icons
-├── audio/                  # Alert sounds
-├── logos/                  # Feature logos
-├── dist/                   # Build output
-├── manifest.json           # Extension manifest (MV3)
-├── build.js                # Post-build script
-├── bundle-content.js       # Content script bundler
-└── vite.config.js          # Vite configuration
-```
-
-## Toggle System
-
-All features use a toggle-based control system with persistence:
-
-1. User toggles feature in popup (React component)
-2. State saved to `chrome.storage.sync` (toggles object)
-3. Background worker receives `TOGGLE_CHANGED` message
-4. Background broadcasts `TOGGLE_UPDATE` to all content scripts
-5. Content script calls `handleFeatureToggle(key, value)`
-6. Feature initialized or cleaned up based on state
-
-## Development
-
-```bash
-# Install dependencies
-npm install
 
 # Development mode (watch)
 npm run dev
-
-# Production build
-npm run build
-
-# Bundle content scripts only
-npm run bundle
 ```
 
-### Build Process
+### Project Structure
 
-1. `bundle-content.js` - Bundles all content script features into single file
-2. `vite build` - Builds React popup UI
-3. `build.js` - Copies manifest, icons, rules, audio, logos to `dist/`
+```
+chromeEX/
+├── src/
+│   ├── popup/              # React UI components
+│   ├── content/            # Content scripts & features
+│   ├── background/         # Service worker
+│   └── offscreen.js        # Camera handling
+├── dist/                   # Build output
+├── icons/                  # Extension icons
+├── manifest.json           # Extension manifest
+└── package.json            # Dependencies
+```
 
-### Tech Stack
+---
 
-- React 18.2.0 + Tailwind CSS 3.4.0
-- Vite 5.0.8 (build tool)
-- Chrome Extension Manifest V3
-- External APIs: Groq (AI), Roboflow (computer vision)
+## 🎨 Design
 
-## Design Principles
+Tasko features a modern **pitch black theme** with vibrant **orange accents**:
 
-- **Minimal popup UI** - Clean control center, no heavy interfaces in popup
-- **Rich in-page UIs** - Floating panels injected into web pages
-- **Toggle-based control** - Simple on/off switches with persistence
-- **Professional styling** - Dark theme with muted, professional color palette
-- **Cross-browser compatible** - Works on Chrome and Firefox
-- **Privacy-focused** - All data stored locally, no tracking
-- **Draggable & Resizable** - All floating panels can be moved and resized
+- **Background**: Pure black (#000000)
+- **Accent**: Orange (#fb923c, #f97316)
+- **Text**: Light gray on dark backgrounds
+- **UI**: Smooth animations and transitions
+
+---
+
+## 🔧 Technologies
+
+- **React** - UI framework
+- **Tailwind CSS** - Styling
+- **Vite** - Build tool
+- **Chrome Manifest V3** - Latest extension format
+- **Groq API** - AI-powered learning
+- **Roboflow API** - Computer vision
+
+---
+
+## 📝 Permissions
+
+Tasko requires these permissions:
+
+- **storage** - Save preferences and tab groups
+- **tabs** - Manage tabs
+- **declarativeNetRequest** - Block ads
+- **scripting** - Inject features
+- **activeTab** - Access current tab
+- **webNavigation** - Monitor navigation
+- **offscreen** - Camera for focus detection
+- **notifications** - Show alerts
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Here's how:
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit changes (`git commit -m 'Add amazing feature'`)
+4. Push to branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+---
+
+## 🗺️ Roadmap
+
+- [ ] Chrome Web Store publication
+- [ ] Firefox support
+- [ ] Custom themes
+- [ ] More AI models
+- [ ] Analytics dashboard
+- [ ] Cloud sync
+- [ ] Mobile companion app
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+---
+
+## 👨‍💻 Author
+
+**Ruthwik**
+- GitHub: [@Ruthwik000](https://github.com/Ruthwik000)
+- Repository: [tasko-ex](https://github.com/Ruthwik000/tasko-ex)
+
+---
+
+## 🙏 Acknowledgments
+
+- [Groq](https://groq.com) - AI API
+- [Roboflow](https://roboflow.com) - Computer vision
+- [Tailwind CSS](https://tailwindcss.com) - Styling
+- [React](https://react.dev) - UI framework
+
+---
+
+## 📞 Support
+
+Need help? 
+
+1. Check [Issues](https://github.com/Ruthwik000/tasko-ex/issues)
+2. Create a new issue with details
+3. Star the repo if you find it useful!
+
+---
+
+<div align="center">
+
+**Made with ❤️ for productivity**
+
+[⬆ Back to Top](#tasko---chrome-extension)
+
+</div>
