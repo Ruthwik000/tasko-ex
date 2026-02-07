@@ -27,6 +27,10 @@ export function initSpeedImprover() {
 
   // Slider dragging
   let isSliderDragging = false;
+  
+  // Mouse event handlers (declared at top level for cleanup)
+  let handleMouseMove = null;
+  let handleMouseUp = null;
 
   // Find video element
   function findVideo() {
@@ -353,7 +357,7 @@ export function initSpeedImprover() {
   resizeHandle.addEventListener('mousedown', handleResizeStart);
 
   // Mouse move handler
-  function handleMouseMove(e) {
+  handleMouseMove = function(e) {
     if (isDragging) {
       const deltaX = e.clientX - dragStartX;
       const deltaY = e.clientY - dragStartY;
@@ -389,7 +393,7 @@ export function initSpeedImprover() {
   document.addEventListener('mousemove', handleMouseMove);
 
   // Mouse up handler
-  function handleMouseUp() {
+  handleMouseUp = function() {
     if (isDragging) {
       isDragging = false;
       if (isCollapsed) {
@@ -406,15 +410,12 @@ export function initSpeedImprover() {
   document.addEventListener('mouseup', handleMouseUp);
 
   // Close panel - turn off toggle
-  document.getElementById('close-speed-panel').addEventListener('click', () => {
-    teardown();
-    // Turn off the toggle in popup
-    browserAPI.storage.sync.get(['toggles'], (result) => {
-      const toggles = result.toggles || {};
-      toggles.speedImprover = false;
-      browserAPI.storage.sync.set({ toggles });
+  const closeBtn = document.getElementById('close-speed-panel');
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => {
+      teardown();
     });
-  });
+  }
 
   // Hover effects for header buttons
   const headerButtons = [
@@ -639,9 +640,17 @@ export function initSpeedImprover() {
   checkForVideoAndCreatePanel();
 
   function teardown() {
+    // Turn off the toggle in storage
+    browserAPI.storage.sync.get(['toggles'], (result) => {
+      const toggles = result.toggles || {};
+      toggles.speedImprover = false;
+      browserAPI.storage.sync.set({ toggles });
+    });
+    
     if (panel && panel.parentNode) {
       panel.remove();
     }
+    panel = null;
     clearInterval(videoCheckInterval);
     videoCheckInterval = null;
     stopResetWatcher();
@@ -649,11 +658,15 @@ export function initSpeedImprover() {
     currentSpeed = 1;
     startResetWatcher();
     video = null;
-    document.removeEventListener('mousemove', handleMouseMove);
-    document.removeEventListener('mouseup', handleMouseUp);
-    resizeHandle.removeEventListener('mousedown', handleResizeStart);
-    header.removeEventListener('mousedown', handleDragStart);
-    collapseBtn.removeEventListener('click', toggleCollapse);
+    
+    // Remove event listeners if they exist
+    if (handleMouseMove) {
+      document.removeEventListener('mousemove', handleMouseMove);
+    }
+    if (handleMouseUp) {
+      document.removeEventListener('mouseup', handleMouseUp);
+    }
+    
     console.log('Video Speed Control disabled');
   }
 
